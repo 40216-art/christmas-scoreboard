@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聖誕手繪積分榜</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+:root{--green:#365b49;--red:#b85d50;--cream:#fffaf0;--paper:#fffdf7;--ink:#3d493d;--gold:#d5a94f;--muted:#8c8b78}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:'Noto Sans TC',sans-serif;background-color:#f4eddf;background-image:radial-gradient(#d9cdb8 0.7px,transparent .7px);background-size:13px 13px}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}
+header{text-align:center;position:relative;padding:20px 10px 28px}
+.kicker{font-family:'Klee One',cursive;color:var(--red);font-size:17px;letter-spacing:2px}
+h1{font-family:'Klee One','Noto Sans TC',sans-serif;font-size:clamp(34px,6vw,58px);color:var(--green);margin:7px 0 4px;font-weight:600;letter-spacing:2px}
+.subtitle{color:#777762;font-size:14px}
+.doodle{font-size:32px;position:absolute;top:28px}
+.doodle.left{left:4%;transform:rotate(-13deg)}.doodle.right{right:4%;transform:rotate(12deg)}
+.paper{background:var(--paper);border:2px solid #e5d9c5;border-radius:18px 14px 20px 13px;box-shadow:4px 5px 0 #e7dcc9;position:relative}
+.paper:after{content:"";position:absolute;inset:6px;border:1px dashed #e5d8c5;border-radius:12px;pointer-events:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px 22px;margin-bottom:20px}
+.toolbar-title{font-family:'Klee One',sans-serif;font-size:21px;color:var(--green);font-weight:600}
+button{border:0;cursor:pointer;font:500 14px 'Noto Sans TC',sans-serif;border-radius:999px;padding:10px 16px;transition:transform .15s,filter .15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:var(--green);color:white}.red{background:var(--red);color:white}.soft{background:#f2eadb;color:var(--ink);border:1px solid #e2d5c0}.gold{background:#f5e7bd;color:#765c23}
+.content{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.panel{padding:22px;margin-bottom:20px}
+.panel h2{font:600 22px 'Klee One','Noto Sans TC',sans-serif;color:var(--green);margin:0 0 15px}
+.section-note{font-size:12px;color:var(--muted);margin-top:-9px;margin-bottom:16px}
+.addrow{display:flex;gap:8px;margin-bottom:16px}
+input{font:14px 'Noto Sans TC',sans-serif;color:var(--ink);background:#fffefa;border:1.5px solid #dfd4c1;border-radius:10px;padding:11px 12px;min-width:0;outline:none}
+input:focus{border-color:var(--green);box-shadow:0 0 0 3px #365b4918}
+.addrow input{flex:1}
+.team{display:grid;grid-template-columns:42px minmax(90px,1fr) auto;gap:10px;align-items:center;padding:13px 10px;border-bottom:1px dashed #e5dac8;position:relative;z-index:1}
+.team:last-child{border-bottom:0}
+.rank{font:600 22px 'Klee One',sans-serif;text-align:center;color:#777}
+.rank.first{color:#c08a28}.rank.second{color:#8b9694}.rank.third{color:#b8794d}
+.team-name{font-weight:700;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.team-name input{width:min(100%,180px);padding:7px 9px}
+.points{font:600 20px 'Klee One',sans-serif;color:var(--red);white-space:nowrap}
+.team-actions{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.team-actions input{width:90px;padding:8px}
+.team-actions button{padding:8px 12px;font-size:12px}
+.empty{text-align:center;color:#99917f;padding:28px 10px;font-family:'Klee One',sans-serif}
+.draw-box{text-align:center;padding:20px 12px}
+.draw-result{font:600 27px 'Klee One','Noto Sans TC',sans-serif;color:var(--red);min-height:45px;margin:16px 0}
+.small{font-size:12px;color:var(--muted);line-height:1.7}
+.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #e5dac8;font-size:14px}
+.stat strong{color:var(--green)}
+footer{text-align:center;color:#8e8979;font:14px 'Klee One',sans-serif;padding:15px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#365b49;color:white;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5;font-size:13px}
+.toast.show{opacity:1}
+@media(max-width:760px){.content{grid-template-columns:1fr}.doodle{font-size:24px;top:5px}.toolbar{align-items:flex-start}.team{grid-template-columns:34px minmax(70px,1fr) auto;padding:12px 4px}.team-actions{grid-column:1/4;padding-left:40px}.points{font-size:18px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="doodle left">❄️</div><div class="doodle right">🎄</div>
+  <div class="kicker">MERRY LITTLE CHRISTMAS PARTY</div>
+  <h1>聖誕手繪積分榜</h1>
+  <div class="subtitle">一起玩遊戲、一起累積聖誕好運氣！</div>
+</header>
+
+<div class="paper toolbar">
+  <div><div class="toolbar-title">🎁 今日活動小管家</div><div class="small">新增隊伍、記錄分數，讓排行榜自己排好隊！</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1">
+    <button class="soft" onclick="exportCSV()">下載成績</button>
+    <button class="red" onclick="resetScores()">重設分數</button>
+  </div>
+</div>
+
+<div class="content">
+  <main>
+    <section class="paper panel">
+      <h2>✏️ 隊伍名單</h2>
+      <div class="section-note">可以自由新增隊伍，也能隨時修改名稱。</div>
+      <div class="addrow" style="position:relative;z-index:1">
+        <input id="newTeam" maxlength="20" placeholder="輸入新的隊伍名稱，例如：馴鹿隊">
+        <button class="primary" onclick="addTeam()">＋ 新增組別</button>
+      </div>
+      <div id="teams"></div>
+    </section>
+    <section class="paper panel">
+      <h2>🏆 即時排行榜</h2>
+      <div class="section-note">依照目前總分自動排序，並列名次會一起顯示。</div>
+      <div id="leaderboard"></div>
+    </section>
+  </main>
+
+  <aside>
+    <section class="paper panel">
+      <h2>🎅 聖誕幸運抽抽樂</h2>
+      <div class="draw-box">
+        <div style="font-size:46px">🎄🎁</div>
+        <div class="small">從目前所有隊伍中，隨機抽出一組！</div>
+        <div class="draw-result" id="drawResult">等待幸運降臨…</div>
+        <button class="gold" onclick="drawTeam()">🎲 抽出幸運隊伍</button>
+      </div>
+    </section>
+    <section class="paper panel">
+      <h2>📜 活動統計</h2>
+      <div class="stat"><span>參賽組別</span><strong id="teamCount">0 組</strong></div>
+      <div class="stat"><span>目前最高分</span><strong id="highScore">0 分</strong></div>
+      <div class="stat"><span>總累積分數</span><strong id="totalScore">0 分</strong></div>
+      <p class="small" style="margin-top:15px">小提醒：每組下方輸入分數，再按「加分」或「扣分」即可。分數會保存在目前這台裝置的瀏覽器中。</p>
+    </section>
+  </aside>
+</div>
+<footer>✦ Made with a little Christmas spirit ✦</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='christmas-handdrawn-scoreboard-v1';
+let teams=[];
+try{teams=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){teams=[]}
+if(!Array.isArray(teams))teams=[];
+let nextId=teams.reduce((m,t)=>Math.max(m,Number(t.id)||0),0)+1;
+function save(){localStorage.setItem(KEY,JSON.stringify(teams));render()}
+function notify(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1700)}
+function addTeam(){const input=document.getElementById('newTeam');const name=input.value.trim();if(!name){notify('先幫隊伍取個名字吧！');input.focus();return}if(teams.some(t=>t.name===name)){notify('這個隊名已經使用囉！');return}teams.push({id:nextId++,name,score:0});input.value='';save();notify('新隊伍加入成功！🎄')}
+document.getElementById('newTeam').addEventListener('keydown',e=>{if(e.key==='Enter')addTeam()});
+function renameTeam(id,value){const name=value.trim();const t=teams.find(x=>x.id===id);if(!t)return;if(!name){notify('隊伍名稱不能空白喔');render();return}if(teams.some(x=>x.id!==id&&x.name===name)){notify('這個隊名已經使用囉！');render();return}t.name=name;save()}
+function changeScore(id,delta){const t=teams.find(x=>x.id===id);if(!t)return;t.score=Math.max(0,t.score+delta);save();notify(delta>=0?'加分成功！⭐':'已扣除分數')}
+function applyInput(id,sign){const input=document.getElementById('score-'+id);const n=Number(input.value);if(!Number.isFinite(n)||n<=0||!Number.isInteger(n)){notify('請輸入大於 0 的整數分數');return}changeScore(id,sign*n);input.value=''}
+function removeTeam(id){const t=teams.find(x=>x.id===id);if(!t)return;if(confirm(`確定要刪除「${t.name}」嗎？`)){teams=teams.filter(x=>x.id!==id);save();notify('已刪除隊伍')}}
+function sorted(){return [...teams].sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'zh-Hant'))}
+function render(){
+ const list=document.getElementById('teams'),board=document.getElementById('leaderboard');
+ if(!teams.length){list.innerHTML='<div class="empty">🌲 還沒有隊伍，先新增一組吧！</div>';board.innerHTML='<div class="empty">🏆 排行榜正在等待第一位參賽者！</div>'}
+ else{
+ list.innerHTML=sorted().map((t,i)=>`<div class="team">
+   <div class="rank ${i===0?'first':i===1?'second':i===2?'third':''}">${i+1}</div>
+   <div class="team-name"><span>🎄</span><input aria-label="隊伍名稱" value="${escapeHtml(t.name)}" onchange="renameTeam(${t.id},this.value)"></div>
+   <div class="points">${t.score} 分</div>
+   <div class="team-actions"><input id="score-${t.id}" type="number" min="1" step="1" placeholder="分數">
+    <button class="primary" onclick="applyInput(${t.id},1)">＋ 加分</button>
+    <button class="soft" onclick="applyInput(${t.id},-1)">－ 扣分</button>
+    <button class="soft" onclick="removeTeam(${t.id})">刪除</button>
+   </div></div>`).join('');
+ const medals=['🥇','🥈','🥉'];
+ board.innerHTML=sorted().map((t,i)=>`<div class="team" style="grid-template-columns:38px 1fr auto">
+   <div class="rank ${i===0?'first':i===1?'second':i===2?'third':''}">${medals[i]||i+1}</div>
+   <div class="team-name">${escapeHtml(t.name)}</div><div class="points">${t.score} 分</div>
+ </div>`).join('');
+ }
+ document.getElementById('teamCount').textContent=teams.length+' 組';
+ document.getElementById('highScore').textContent=(teams.length?Math.max(...teams.map(t=>t.score)):0)+' 分';
+ document.getElementById('totalScore').textContent=teams.reduce((s,t)=>s+t.score,0)+' 分';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawTeam(){if(!teams.length){notify('先新增隊伍才能抽籤喔！');return}const result=document.getElementById('drawResult');let count=0;const timer=setInterval(()=>{result.textContent='🎄 '+teams[Math.floor(Math.random()*teams.length)].name;count++;if(count>12){clearInterval(timer);const winner=teams[Math.floor(Math.random()*teams.length)];result.textContent='🎉 '+winner.name+'！';}},90)}
+function resetScores(){if(!teams.length){notify('目前沒有分數需要重設');return}if(confirm('確定要將所有隊伍的分數歸零嗎？隊伍名稱會保留。')){teams.forEach(t=>t.score=0);save();notify('所有分數已歸零')}}
+function exportCSV(){if(!teams.length){notify('目前沒有成績可以下載');return}const rows=[['排名','隊伍名稱','分數'],...sorted().map((t,i)=>[i+1,t.name,t.score])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='聖誕派對積分榜.csv';a.click();URL.revokeObjectURL(a.href)}
+render();
+</script>
+</body>
+</html>
